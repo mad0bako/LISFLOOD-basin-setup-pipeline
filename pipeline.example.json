@@ -1,0 +1,70 @@
+{
+  "workspace": ".",
+  "model_dir": ".",
+  "inputs": {
+    "watershed": "watershed.shp",
+    "dem": "dem.tif",
+    "era5": "../common/era5land_daily.nc",
+    "landcover": "../common/landcover_global.tif",
+    "reference_xml": "reference_settings_PreRun.xml",
+    "lisflood_usecases": "~/lisflood-usecases",
+    "soil": {
+      "clay": "soilgrids/clay.tif",
+      "sand": "soilgrids/sand.tif",
+      "silt": "soilgrids/silt.tif",
+      "bdod": "soilgrids/bdod.tif"
+    }
+  },
+  "outputs": {
+    "flow_accumulation": "work/acc_clip.tif",
+    "flow_direction": "work/fdir_clip.tif"
+  },
+  "grid": {
+    "resolution_degrees": 0.005,
+    "buffer_degrees": 0.01,
+    "all_touched": false
+  },
+  "meteo": {
+    "variables": {
+      "d2m": "d2m", "ssrd": "ssrd", "t2m": "t2m",
+      "tp": "tp", "u10": "u10", "v10": "v10"
+    },
+    "dimensions": {
+      "time": "valid_time", "latitude": "latitude", "longitude": "longitude"
+    },
+    "qc_split_year": null
+  },
+  "landcover": {
+    "classes": {
+      "forest": [111, 116, 126], "sealed": [50],
+      "water": [80, 90], "irrigated": [40]
+    },
+    "irrigated_fraction": 0.3
+  },
+  "vegetation": {
+    "lai_monthly": {
+      "laio": [0.3, 0.3, 0.8, 0.8, 2.5, 2.5, 3.0, 3.0, 1.5, 1.5, 0.3, 0.3],
+      "laif": [0.5, 0.5, 1.0, 1.0, 3.5, 3.5, 4.0, 4.0, 2.5, 2.5, 0.5, 0.5],
+      "laii": [0.1, 0.1, 0.2, 0.5, 1.5, 3.0, 4.0, 3.5, 1.5, 0.4, 0.1, 0.1]
+    }
+  },
+  "hydrology": {
+    "dem_buffer_degrees": 0.05,
+    "rebuild": false,
+    "channel_threshold_km2": 10.0,
+    "outlet": {
+      "mode": "max_accumulation",
+      "longitude": null,
+      "latitude": null,
+      "snap_radius_degrees": 0.05
+    }
+  },
+  "run": {
+    "prerun_days": 580,
+    "smoke_days": 10
+  },
+  "environment": {
+    "conda_init": "~/miniconda3/etc/profile.d/conda.sh",
+    "conda_env": "lisflood"
+  }
+}

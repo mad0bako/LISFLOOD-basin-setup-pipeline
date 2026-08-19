@@ -1,0 +1,45 @@
+{
+  "model_dir": ".",
+  "progress_interval_seconds": 30,
+  "observations": {
+    "path": "obs/Q_obs.csv",
+    "date_column": "DATE",
+    "value_column": "Q_obs",
+    "zero_is_valid": true,
+    "minimum_valid_days": 365
+  },
+  "periods": {
+    "calibration_start": "2001-01-01",
+    "calibration_end": "2017-12-31",
+    "validation_start": "2018-01-01",
+    "validation_end": null
+  },
+  "optimization": {
+    "study_name": "lisflood_basin_calibration",
+    "database": "calibration/optuna.sqlite3",
+    "total_trials": 30,
+    "seed": 20260622,
+    "parameters": {
+      "SnowMeltCoef": {"low": 1.0, "high": 7.0, "log": false},
+      "UpperZoneTimeConstant": {"low": 0.5, "high": 50.0, "log": true},
+      "LowerZoneTimeConstant": {"low": 100.0, "high": 3000.0, "log": true},
+      "GwPercValue": {"low": 0.05, "high": 2.0, "log": true},
+      "b_Xinanjiang": {"low": 0.1, "high": 1.5, "log": false},
+      "CalChanMan": {"low": 0.2, "high": 5.0, "log": true}
+    },
+    "score": {
+      "KGE": 0.40,
+      "logKGE": 0.25,
+      "NSE": 0.15,
+      "logNSE": 0.10,
+      "PBIAS_penalty": 0.10,
+      "alpha_penalty": 0.10
+    }
+  },
+  "files": {
+    "run_settings": "settings_Run.xml",
+    "baseline_hydrograph": "out/Q_model.csv",
+    "calibration_settings": "settings_Calibration.xml",
+    "calibrated_settings": "settings_Run_calibrated.xml"
+  }
+}
